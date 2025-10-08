@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Portfolio</title>
+  <link rel="icon" type="image/png" href="logoo-removebg-preview.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: monospace;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #d9d9d9;
+      color: #000;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding-bottom: 50px;
+    }
+
+    .left {
+      flex: 1 1 100%;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .aa {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .bb {
+      padding: 12px 24px;
+      border: 1.5px solid #000;
+      background: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 8px;
+      transition: background 0.3s, color 0.3s;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .bb:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .right {
+      flex: 1 1 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .main-photo {
+      width: 90%;
+      max-width: 400px;
+      z-index: 2;
+    }
+
+    .icons {
+      position: absolute;
+      width: 100%;
+      max-width: 400px;
+      height: 400px;
+      z-index: 1;
+      animation: float 25s infinite linear;
+    }
+
+    .xyz {
+      position: absolute;
+      width: 30px;
+      opacity: 0.8;
+      animation: float 30s ease-in-out infinite;
+    }
+
+    .xyz:hover {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+
+    @keyframes float {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Positioning icons */
+    .xyz:nth-child(n) {
+      top: calc(20% * var(--i));
+      left: calc(20% * var(--i));
+    }
+
+    .baghiii {
+      width: 100%;
+      max-width: 1200px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+    }
+
+    .ccc {
+      margin: 10px;
+      text-decoration: none;
+      color: #000;
+      transition: color 0.3s;
+    }
+
+    .ccc:hover {
+      color: #535252;
+    }
+
+    .center {
+      text-align: center;
+      padding: 50px 20px;
+      max-width: 800px;
+    }
+
+    .MyImage {
+      width: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .BoldName {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .Download_CV {
+      padding: 8px 20px;
+      border: 1px solid #000;
+      background: transparent;
+      border-radius: 4px;
+      text-decoration: none;
+      color: #000;
+      display: inline-block;
+      margin: 10px 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .Download_CV:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .xyzz {
+      width: 24px;
+      transition: transform 0.3s;
+    }
+
+    .xyzz:hover {
+      transform: scale(1.2);
+    }
+
+    .Projectsss {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 20px 0 10px;
+      text-align: center;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1050px;
+      margin-bottom: 40px;
+    }
+
+    .project-card {
+      background: #e5e5e5;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .PCI {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    .butttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .butonsss {
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid #000;
+      border-radius: 8px;
+      color: #000;
+      font-size: 14px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .butonsss:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .footerr {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid #333;
+      width: 100%;
+    }
+
+    .footer-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .contact-info {
+      margin: 10px auto;
+      font-size: 14px;
+      width: 250px;
+      background: #c3c3c3;
+      padding: 10px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .copyright {
+      color: #5a5959;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .aa {
+        font-size: 32px;
+      }
+
+      .BoldName {
+        font-size: 24px;
+      }
+
+      .Projectsss {
+        font-size: 24px;
+      }
+
+      .main-photo {
+        margin: 0;
+      }
+
+      .baghiii {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .ccc {
+        margin: 5px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="left">
+      <h1 class="aa">Developer</h1>
+      <a href="#ProjectSection" class="bb">PROJECTS</a>
+    </div>
+    <div class="right">
+      <img src="Sadam Hussain Pic.png" alt="Developer" class="main-photo" />
+      <div class="icons">
+        <!-- Add icons here -->
+        <img class="xyz" style="--i:1" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" />
+        <img class="xyz" style="--i:2" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" />
+        <img class="xyz" style="--i:3" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS" />
+      </div>
+    </div>
+  </div>
+
+  <header class="baghiii" id="ProjectSection">
+    <div>Sadam Hussain</div>
+    <nav class="navbarValues">
+      <a href="#My-Projects" class="ccc">Projects</a>
+      <a href="#Contact-Me" class="ccc">Contact</a>
+    </nav>
+  </header>
+
+  <div class="center">
+    <img src="pic.jpg" alt="Sadam" class="MyImage" />
+    <h3>Hello, I'm</h3>
+    <h1 class="BoldName">Sadam Hussain</h1>
+    <h2 class="FSD">Front End Developer</h2>
+    <a href="CV.pdf" class="Download_CV" download>Download CV</a>
+    <div class="social-icons">
+      <a href="#"><img class="xyzz" src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn"></a>
+      <a href="#"><img class="xyzz" src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub"></a>
+    </div>
+  </div>
+
+  <h3 class="ViewMyLatest" id="My-Projects">View My Latest</h3>
+  <h1 class="Projectsss">Projects</h1>
+
+  <div class="projects">
+    <div class="project-card">
+      <img src="project1.webp" alt="Ecommerce" class="PCI" />
+      <div class="project-title">Ecommerce Website</div>
+      <div class="butttons">
+        <a href="#" class="butonsss">Github</a>
+        <a href="#" class="butonsss">Live Demo</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="project2.jpg" alt="Medical" class="PCI" />
+      <div class="project-title">Medical Scheduler</div>
+      <div class="butttons">
+        <a href="#" class="butonsss">Github</a>
+        <a href="#" class="butonsss">Live Demo</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footerr">
+    <div class="footer-title" id="Contact-Me">Contact Me</div>
+    <div class="contact-info">
+      <a class="Apple" href="mailto:sadamhussain10974@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+      <a class="Apple" href="https://wa.me/923419996269"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    </div>
+    <div class="copyright">
+      Copyright © 2025 Sadam Hussain. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = document.querySelectorAll(".project-card");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.classList.add("animate");
+              }, 200 * i);
+            } else {
+              entry.target.classList.remove("animate");
+            }
+          });
+        },
+        {
+          threshold: 0.2,
+        }
+      );
+
+      cards.forEach((card) => observer.observe(card));
+    });
+  </script>
+</body>
+
+</html>
